@@ -5,8 +5,8 @@ import "./globals.css"
 import { Providers } from "@/components/providers"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { WhatsAppButton } from "@/components/whatsapp-button"
 import { FloatCallMessage } from "@/components/FloatCallMessage"
+import { SiteChrome } from "@/components/site-chrome"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -100,11 +100,14 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-white text-gray-900 antialiased">
         <Providers>
-          <Navigation />
+          <SiteChrome>
+            <Navigation />
+          </SiteChrome>
           <main className="flex-1">{children}</main>
-          <Footer />
-          <FloatCallMessage/>
-          {/* <WhatsAppButton /> */}
+          <SiteChrome>
+            <Footer />
+            <FloatCallMessage />
+          </SiteChrome>
         </Providers>
       </body>
     </html>
