@@ -42,7 +42,6 @@ const bookingSchema = z.object({
   projectRequirements: z
     .string()
     .min(10, "Please describe your project requirements"),
-  budget: z.string().min(1, "Please select your budget range"),
   inspirationImages: z.any().optional(),
 });
 
@@ -64,14 +63,6 @@ const timeSlots = [
   "4:00 PM",
   "5:00 PM",
 ];
-
-// const budgetRanges = [
-//   "₹5,000 - ₹15,000",
-//   "₹15,000 - ₹30,000",
-//   "₹30,000 - ₹50,000",
-//   "₹50,000 - ₹100,000",
-//   "₹100,000+",
-// ];
 
 export function BookingForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -302,28 +293,6 @@ export function BookingForm() {
               )}
             </div>
           </div>
-
-          {/* Budget */}
-          {/* <div>
-            <Label htmlFor="budget">Budget Range *</Label>
-            <Select onValueChange={(value) => setValue("budget", value)}>
-              <SelectTrigger className={cn(errors.budget && "border-red-500")}>
-                <SelectValue placeholder="Select your budget range" />
-              </SelectTrigger>
-              <SelectContent>
-                {budgetRanges.map((range) => (
-                  <SelectItem key={range} value={range}>
-                    {range}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {errors.budget && (
-              <p className="mt-1 text-sm text-red-500">
-                {errors.budget.message}
-              </p>
-            )}
-          </div> */}
 
           {/* Project Requirements */}
           <div>

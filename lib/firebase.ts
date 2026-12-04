@@ -55,6 +55,12 @@ export interface Project {
   createdAt: Date
 }
 
+export interface ProjectGalleryImage {
+  id: string
+  url: string
+  fileName: string
+}
+
 export interface Category {
   id: string
   name: string
@@ -144,6 +150,21 @@ export async function getProjects(): Promise<Project[]> {
     console.error("Error fetching projects:", error)
     return []
   }
+}
+
+export async function getProjectGalleryImages(): Promise<ProjectGalleryImage[]> {
+  const snapshot = await getDocs(collection(db, "projectImages"))
+
+  return snapshot.docs.flatMap((imageDoc) => {
+    const data = imageDoc.data()
+    if (typeof data.url !== "string" || !data.url.trim()) return []
+
+    return [{
+      id: imageDoc.id,
+      url: data.url,
+      fileName: typeof data.fileName === "string" ? data.fileName : "Project image",
+    }]
+  })
 }
 
 export async function getFeaturedProjects(): Promise<Project[]> {

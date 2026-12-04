@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
-  // { name: "Portfolio", href: "/portfolio" },
+  { name: "Projects", href: "/projects" },
   { name: "About Us", href: "/about" },
   { name: "Get Quote", href: "/get-quote" },
   { name: "Contact", href: "/contact" },
@@ -25,12 +25,12 @@ export function Navigation() {
         <div className="flex items-center justify-between h-14 lg:h-14">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3">
-            {/* <div className="md:flex items-center hidden justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-blue-700">
+            {/* <div className="items-center justify-center hidden w-10 h-10 rounded-lg md:flex bg-gradient-to-br from-blue-600 to-blue-700">
               <span className="text-lg font-bold text-white">D</span>
             </div> */}
             <div className="flex flex-col leading-tight">
               <span className="text-lg font-bold text-gray-900 font-playfair">
-                <span className="text-blue-600 text-xl">D</span>hanmika Buildcon
+                <span className="text-xl text-blue-600">D</span>hanmika Buildcon
               </span>
               <span className="text-xs font-medium text-blue-600">
                 We Shape Your Dream Home
@@ -68,7 +68,7 @@ export function Navigation() {
             <SheetContent side="left" className="w-[300px] sm:w-[400px] p-6">
               {/* Mobile Logo */}
               <SheetClose asChild>
-                <Link href="/" className="flex items-center space-x-3 mb-6">
+                <Link href="/" className="flex items-center mb-6 space-x-3">
                   <div className="flex flex-col leading-tight">
                   <span className="text-xl font-bold text-black">
                   <span className="text-blue-600">D</span>hanmika Buildcon
@@ -101,7 +101,7 @@ export function Navigation() {
               <SheetClose asChild>
                 <Button
                   asChild
-                  className="mt-6 w-full text-white bg-red-600 hover:bg-red-700"
+                  className="w-full mt-6 text-white bg-red-600 hover:bg-red-700"
                 >
                   <Link href="tel:+919386023587">Call Now</Link>
                 </Button>
