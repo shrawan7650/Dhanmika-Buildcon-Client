@@ -7,7 +7,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { FloatCallMessage } from "@/components/FloatCallMessage"
 import { SiteChrome } from "@/components/site-chrome"
-
+import Script from "next/script"
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -109,6 +109,12 @@ export default function RootLayout({
             <FloatCallMessage />
           </SiteChrome>
         </Providers>
+        
+        {/* WAISE Live Chat Widget */}
+        <Script
+          src="https://waise.in/livechat-widget.js?token=d9LQHtQZDKrVivLAuuJXBgVM"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
